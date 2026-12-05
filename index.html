@@ -122,6 +122,13 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);fon
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 #todo{width:100%;margin:0}
 #todo[hidden]{display:none}
+/* custom cursor + trail (remove this block and the CURSOR script block to roll back) */
+@media (hover:hover) and (pointer:fine){html.cc,html.cc *{cursor:none!important}}
+#trail{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
+#cur{position:fixed;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid var(--acc);border-radius:50%;color:var(--acc);pointer-events:none;z-index:51;opacity:0;transition:width .15s,height .15s,margin .15s,background-color .15s,opacity .2s}
+#cur.on{opacity:1}
+#cur.big{width:44px;height:44px;margin:-22px 0 0 -22px;background:color-mix(in srgb,var(--acc) 12%,transparent)}
+#cur::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--acc)}
 @media(max-width:760px){.band2{grid-template-columns:minmax(0,1fr)}.cvsec{grid-template-columns:minmax(0,1fr);gap:14px}}
 @media(max-width:600px){.top .wrap{padding-block:6px;gap:4px 12px}nav{order:3;width:100%;margin-inline:-12px}.hero{grid-template-columns:minmax(0,1fr)}.photo{max-width:240px}.route{grid-template-columns:minmax(0,1fr)}.route li{border-top:0;border-left:4px dashed var(--line);padding:0 0 28px 28px}.route li.now,.route li.done{border-left-style:solid;border-left-color:var(--acc)}.route li::before,.route li.now::after{top:0;left:-12px}.route li:last-child{padding-bottom:0}.row,.pub{grid-template-columns:minmax(0,1fr)}.big .nlist li{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -398,6 +405,46 @@ if (img.complete && !img.naturalWidth) noPhoto();
 addEventListener('hashchange', route);
 render();
 route();
+
+/* ---- CURSOR: circle cursor with a fading trail (mouse/trackpad only) ---- */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cur = document.createElement('div'); cur.id = 'cur';
+  const cv = document.createElement('canvas'); cv.id = 'trail';
+  document.body.append(cv, cur);
+  root.classList.add('cc');
+  const ctx = cv.getContext('2d');
+  const LIFE = 450;
+  let pts = [], raf = 0;
+  const size = () => { const d = devicePixelRatio || 1; cv.width = innerWidth * d; cv.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+  size(); addEventListener('resize', size);
+  const draw = () => {
+    const now = performance.now();
+    pts = pts.filter(p => now - p.t < LIFE);
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.strokeStyle = getComputedStyle(cur).color;
+    ctx.lineCap = 'round';
+    for (let i = 1; i < pts.length; i++) {
+      const k = 1 - (now - pts[i].t) / LIFE;
+      ctx.globalAlpha = k * 0.55;
+      ctx.lineWidth = 1 + k * 9;
+      ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    raf = pts.length ? requestAnimationFrame(draw) : 0;
+  };
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    cur.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+    cur.classList.add('on');
+    if (reduce) return;
+    pts.push({x: e.clientX, y: e.clientY, t: performance.now()});
+    if (!raf) raf = requestAnimationFrame(draw);
+  }, {passive: true});
+  document.addEventListener('pointerover', e => cur.classList.toggle('big', !!e.target.closest('a,button')));
+  document.addEventListener('pointerout', e => { if (!e.relatedTarget) cur.classList.remove('on'); });
+}
 }
 </script>
 </body>
