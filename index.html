@@ -22,6 +22,8 @@
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
 a{color:inherit}
+a.lab{color:var(--acc);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a.lab:hover{text-decoration-thickness:2px}
 img{max-width:100%}
 .wrap{max-width:1100px;margin:0 auto;padding-inline:max(5vw,16px)}
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -216,6 +218,7 @@ const DATA = {
   me: ['Deokyun Kwon', 'Kwon Deokyun', '권덕윤'],   /* 논문 저자 목록에서 굵게 표시할 내 이름 */
   role: {ko:'GIST 전기전자컴퓨터공학부 학부생', en:'Undergraduate student, EECS, GIST'},
   aff: {ko:'SYMPLE Lab · 지도교수 김상진 교수님', en:'SYMPLE Lab · Advisor: Prof. Sangjin Kim'},
+  lab: {name:'SYMPLE Lab', url:'https://symplelab.com/'},   /* 이 이름이 나오는 곳마다 연구실 홈페이지 링크가 걸립니다 */
   updated: '2026.12',
   cvPdf: '',   /* CV PDF를 올리면 'cv.pdf' 로 바꾸세요. 비어 있으면 버튼이 숨겨집니다. */
   links: [
@@ -296,7 +299,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 let lang = 'en', filter = 'all';
 try { lang = localStorage.getItem('lang') || 'en'; } catch (e) {}
 const tr = v => v == null ? '' : (typeof v === 'object' ? (v[lang] ?? v.en ?? v.ko ?? '') : v);
-const f = v => esc(tr(v)).replace(/\{\{(.+?)\}\}/g, '<span class="fill">$1</span>');
+const LAB = DATA.lab ? new RegExp(DATA.lab.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g') : null;
+const f = v => { let h = esc(tr(v)).replace(/\{\{(.+?)\}\}/g, '<span class="fill">$1</span>'); if (LAB) h = h.replace(LAB, `<a class="lab" href="${esc(DATA.lab.url)}" target="_blank" rel="noopener">$&</a>`); return h; };
 const hasFill = v => /\{\{/.test(tr(v));
 const STATUS = {done:{ko:'졸업', en:'Completed'}, now:{ko:'재학 중', en:'Current'}, plan:{ko:'예정', en:'Planned'}};
 const TYPES = {paper:{ko:'논문', en:'Paper'}, award:{ko:'수상', en:'Award'}, etc:{ko:'활동', en:'Activity'}};
