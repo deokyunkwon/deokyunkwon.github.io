@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -293,8 +293,8 @@ const DATA = {
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let lang = 'ko', filter = 'all';
-try { lang = localStorage.getItem('lang') || ((navigator.language || 'ko').startsWith('ko') ? 'ko' : 'en'); } catch (e) {}
+let lang = 'en', filter = 'all';
+try { lang = localStorage.getItem('lang') || 'en'; } catch (e) {}
 const tr = v => v == null ? '' : (typeof v === 'object' ? (v[lang] ?? v.en ?? v.ko ?? '') : v);
 const f = v => esc(tr(v)).replace(/\{\{(.+?)\}\}/g, '<span class="fill">$1</span>');
 const hasFill = v => /\{\{/.test(tr(v));
