@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deokyun Kwon</title>
+<meta name="description" content="Deokyun Kwon (권덕윤) — EECS, GIST">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  academic personal page: calm, precise, one confident colour
+   IDEA   a researcher's route map: B.S. -> M.S. -> Ph.D. drawn as stations on a line
+   PICTURE the portrait with a solid GIST-red block behind it, and the education route under it
+   COLOUR white / near-black ink, GIST red accent, warm grey support; same idea at night
+   TYPE   IBM Plex Sans KR 700 for names and titles, 400/500 for text
+   LAYOUT laptop: portrait left, name + links right, route full width, then Hi + news in 2:1; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121315);--ink:light-dark(#15171a,#ecebe8);--mute:light-dark(#5f6166,#a3a3a6);--line:light-dark(#e4e2de,#2c2d31);--soft:light-dark(#f5f3f0,#1b1c1f);--acc:light-dark(#c41230,#ff6b7d);--accsoft:light-dark(#fbe9ec,#3a1d22)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(5vw,16px)}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand span{color:var(--acc)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;font-weight:500;color:var(--mute)}
+nav a:hover{color:var(--ink);background:var(--soft)}
+nav a[aria-current=page]{color:var(--acc)}
+#lang{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--mute);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+#lang span{padding:4px 10px;border-radius:999px}
+#lang span.on{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.view{padding-block:clamp(28px,5vw,64px)}
+[hidden]{display:none!important}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:24px}
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.photo{position:relative;aspect-ratio:4/5;margin:0 18px 18px 0}
+.photo::before{content:"";position:absolute;inset:18px -18px -18px 18px;background:var(--acc);border-radius:6px}
+.photo img,.photo svg{position:relative;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:6px;background:var(--soft)}
+.photo svg{display:none}
+.photo.none img{display:none}
+.photo.none svg{display:block}
+.nm{font-size:clamp(44px,7vw,72px);line-height:1.02}
+.nm2{font-size:clamp(20px,2.4vw,26px);color:var(--mute);font-weight:500;margin-top:8px}
+.role{font-size:18px;margin:22px 0 4px}
+.aff{color:var(--mute);margin:0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.links>a,.links>span,.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+.links a:hover,.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.solid:hover{color:#fff;filter:brightness(1.08)}
+.route{list-style:none;padding:0;margin:clamp(40px,6vw,64px) 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0}
+.route li{position:relative;padding:30px 20px 0 0;border-top:4px dashed var(--line)}
+.route li.now,.route li.done{border-top-style:solid;border-top-color:var(--acc)}
+.route li::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--line)}
+.route li.now::before,.route li.done::before{background:var(--acc);border-color:var(--acc)}
+.route li.now::after{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--acc);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.5}80%,100%{transform:scale(2.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.route li.now::after{animation:none;display:none}}
+.deg{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.chip{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:500;vertical-align:middle;background:var(--soft);color:var(--mute)}
+.now .chip,.done .chip{background:var(--accsoft);color:var(--acc)}
+.school{font-weight:500;margin-top:6px}
+.sub{color:var(--mute);font-size:15px}
+.band2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);margin-top:clamp(48px,7vw,88px);padding-top:clamp(32px,5vw,48px);border-top:1px solid var(--line)}
+.intro .hi{font-size:clamp(40px,6vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:0 0 18px}
+.intro .hi span{color:var(--acc)}
+.intro p{font-size:17px;max-width:66ch;margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0 0}
+.tags li{padding:6px 14px;border-radius:6px;background:var(--accsoft);color:var(--acc);font-weight:500;font-size:15px}
+.tags.plain li{background:var(--soft);color:var(--ink)}
+h3{font-size:18px;margin:28px 0 4px}
+.side h2{font-size:20px;margin-bottom:8px}
+.nlist{list-style:none;padding:0;margin:0}
+.nlist li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.nlist time{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--acc)}
+.big .nlist time{font-size:20px}
+.big .nlist li{padding:20px 0;gap:4px 28px}
+.big .nlist li p{font-size:17px}
+.nlist p{margin:0}
+.ty{font-size:13px;color:var(--mute);font-weight:500}
+.ty::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:currentColor;vertical-align:1px}
+.ty.paper{color:var(--acc)}
+.ty.award{color:light-dark(#9a6a00,#f2c14e)}
+.more{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:var(--acc);text-decoration:none}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;padding-bottom:24px;border-bottom:3px solid var(--ink)}
+.head p{margin:8px 0 0;color:var(--mute)}
+.cvsec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:32px 0;border-bottom:1px solid var(--line)}
+.cvsec h2{font-size:20px;padding-top:2px}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 20px;padding:0 0 18px}
+.row:last-child{padding-bottom:0}
+.row .d{font-variant-numeric:tabular-nums;color:var(--mute);font-size:15px;padding-top:2px}
+.row b{font-weight:700}
+.row .p{color:var(--mute);font-size:15px}
+.filt{display:flex;flex-wrap:wrap;gap:6px}
+.filt button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.yr{font-size:20px;color:var(--mute);margin:36px 0 4px}
+.pub{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.pub .kind{font-size:13px;font-weight:700;color:var(--acc);padding-top:4px}
+.pub .tt{font-weight:700;font-size:18px;line-height:1.35}
+.pub .au{margin:4px 0 0}
+.pub .au b{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
+.pub .ve{color:var(--mute);font-style:italic;margin:2px 0 0}
+.pub .lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pub .lk a{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:6px;font-size:14px;font-weight:500;text-decoration:none}
+.pub .lk a:hover{border-color:var(--acc);color:var(--acc)}
+.empty{color:var(--mute);padding:24px 0}
+.fill{background:light-dark(#fff3c4,#3b3317);border-bottom:2px dashed light-dark(#c99a00,#d9b24a);border-radius:3px;padding:0 3px}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+#todo{width:100%;margin:0}
+#todo[hidden]{display:none}
+@media(max-width:760px){.band2{grid-template-columns:minmax(0,1fr)}.cvsec{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.top .wrap{padding-block:6px;gap:4px 12px}nav{order:3;width:100%;margin-inline:-12px}.hero{grid-template-columns:minmax(0,1fr)}.photo{max-width:240px}.route{grid-template-columns:minmax(0,1fr)}.route li{border-top:0;border-left:4px dashed var(--line);padding:0 0 28px 28px}.route li.now,.route li.done{border-left-style:solid;border-left-color:var(--acc)}.route li::before,.route li.now::after{top:0;left:-12px}.route li:last-child{padding-bottom:0}.row,.pub{grid-template-columns:minmax(0,1fr)}.big .nlist li{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" id="brand">권덕윤</a>
+    <nav aria-label="Main">
+      <a href="#home" data-ko="홈" data-en="Home">홈</a>
+      <a href="#cv" data-ko="CV" data-en="CV">CV</a>
+      <a href="#publications" data-ko="논문" data-en="Publications">논문</a>
+      <a href="#news" data-ko="소식" data-en="News">소식</a>
+    </nav>
+    <button id="lang" type="button" aria-label="Language / 언어"><span data-k="ko">KO</span><span data-k="en">EN</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-home">
+    <div class="hero">
+      <figure class="photo" id="photo">
+        <img src="photo.jpg" alt="Deokyun Kwon" width="600" height="750">
+        <svg viewBox="0 0 120 150" role="img" aria-label="Photo placeholder"><rect width="120" height="150" fill="var(--soft)"/><circle cx="60" cy="58" r="24" fill="var(--line)"/><path d="M18 150c4-34 22-50 42-50s38 16 42 50z" fill="var(--line)"/><text x="60" y="138" text-anchor="middle" font-size="9" fill="var(--mute)">photo.jpg</text></svg>
+      </figure>
+      <div>
+        <h1 class="nm" id="nm"></h1>
+        <div class="nm2" id="nm2"></div>
+        <p class="role" id="role"></p>
+        <p class="aff" id="aff"></p>
+        <div class="links" id="links"></div>
+      </div>
+    </div>
+    <ol class="route" id="route" aria-label="Education"></ol>
+    <div class="band2">
+      <div class="intro">
+        <p class="hi">Hello, World<span>.</span></p>
+        <div id="intro"></div>
+        <h3 data-ko="관심 분야" data-en="Research interests">관심 분야</h3>
+        <ul class="tags" id="tags"></ul>
+        <h3 data-ko="기술" data-en="Skills">기술</h3>
+        <ul class="tags plain" id="skills"></ul>
+      </div>
+      <aside class="side">
+        <h2 data-ko="최근 소식" data-en="Recent news">최근 소식</h2>
+        <ul class="nlist" id="recent"></ul>
+        <a class="more" href="#news" data-ko="모든 소식 보기 →" data-en="All news →">모든 소식 보기 →</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view" id="v-cv" hidden>
+    <div class="head">
+      <div><h1>CV</h1><p id="cvup"></p></div>
+      <a class="btn solid" id="cvpdf" href="cv.pdf" target="_blank" rel="noopener" data-ko="CV PDF 열기" data-en="Open CV (PDF)">CV PDF 열기</a>
+    </div>
+    <div id="cvbody"></div>
+  </section>
+
+  <section class="view" id="v-publications" hidden>
+    <div class="head">
+      <div><h1 data-ko="논문" data-en="Publications">논문</h1><p id="eq" data-ko="* 공동 1저자" data-en="* Equal contribution">* 공동 1저자</p></div>
+      <a class="btn" id="scholar" href="#" target="_blank" rel="noopener">Google Scholar</a>
+    </div>
+    <div id="pubs"></div>
+  </section>
+
+  <section class="view big" id="v-news" hidden>
+    <div class="head">
+      <h1 data-ko="소식" data-en="News">소식</h1>
+      <div class="filt" id="filt" role="group" aria-label="Filter"></div>
+    </div>
+    <ul class="nlist" id="allnews"></ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="copy"></span>
+    <span id="upd"></span>
+    <p id="todo" hidden data-ko="노란 점선 칸은 아직 채우지 않은 정보입니다. index.html 위쪽의 DATA 부분에서 {{ }} 안을 바꿔 주세요." data-en="Highlighted fields are placeholders. Edit the {{ }} parts in the DATA block of index.html."></p>
+  </div>
+</footer>
+
+<script>
+{
+/* ============================================================
+   DATA: 여기만 고치면 사이트 내용이 바뀝니다.
+   - {ko:'...', en:'...'} 로 한/영 문장을 각각 적습니다.
+   - {{ }} 로 감싼 부분은 노란 칸(아직 안 채운 자리)으로 보입니다.
+     내용을 채우면 {{ }} 를 지워 주세요.
+   ============================================================ */
+const DATA = {
+  name: {ko:'권덕윤', en:'Kwon Deokyun'},
+  me: ['Deokyun Kwon', 'Kwon Deokyun', '권덕윤'],   /* 논문 저자 목록에서 굵게 표시할 내 이름 */
+  role: {ko:'GIST 전기전자컴퓨터공학부 학부생', en:'Undergraduate student, EECS, GIST'},
+  aff: {ko:'SYMPLE Lab · 지도교수 김상진 교수님', en:'SYMPLE Lab · Advisor: Prof. Sangjin Kim'},
+  updated: '2026.12',
+  cvPdf: '',   /* CV PDF를 올리면 'cv.pdf' 로 바꾸세요. 비어 있으면 버튼이 숨겨집니다. */
+  links: [
+    {label:'Email', href:'mailto:duck05220@gm.gist.ac.kr', text:'duck05220@gm.gist.ac.kr'},
+    {label:'GitHub', href:'https://github.com/seereal050220'},
+    /* 생기면 추가: {label:'Google Scholar', href:'https://scholar.google.com/citations?user=아이디'}, */
+    {label:'CV', href:'#cv'}
+  ],
+  /* status: 'done' 졸업 · 'now' 재학 중 · 'plan' 예정 */
+  edu: [
+    {deg:{ko:'고등학교', en:'High School'}, status:'done',
+     school:{ko:'충북과학고등학교 (CBSH)', en:'ChungBuk Science High School (CBSH)'},
+     loc:{ko:'충청북도, 대한민국', en:'Chungbuk, Korea'}, major:'',
+     years:{ko:'2021.03 – 2024.02', en:'Mar. 2021 – Feb. 2024'}},
+    {deg:'B.S.', status:'now',
+     school:{ko:'광주과학기술원 (GIST)', en:'Gwangju Institute of Science and Technology (GIST)'},
+     loc:{ko:'광주, 대한민국', en:'Gwangju, Korea'},
+     major:{ko:'전기전자컴퓨터공학', en:'Electrical Engineering and Computer Science'},
+     years:{ko:'2024.03 – 2027.08 (졸업 예정)', en:'Mar. 2024 – Aug. 2027 (Expected)'},
+     notes:[{ko:'전기전자컴퓨터공학 전공 (2025.01 – 현재)', en:'Major in Electrical Engineering and Computer Science (Jan. 2025 – Present)'}]},
+    {deg:'M.S./Ph.D.', status:'plan',
+     school:{ko:'광주과학기술원 (GIST)', en:'Gwangju Institute of Science and Technology (GIST)'},
+     loc:{ko:'광주, 대한민국', en:'Gwangju, Korea'},
+     major:{ko:'반도체특성화대학원', en:'Graduate School of Advanced Semiconductor Engineering'},
+     years:{ko:'2027.09 –', en:'Sep. 2027 –'}}
+  ],
+  intro: [
+    {ko:'저는 GIST 전기전자컴퓨터공학부(EECS) 3학년에 재학 중인 학부생 권덕윤입니다. 현재 김상진 교수님의 지도 아래 SYMPLE Lab에서 학부연구생으로 연구하고 있습니다.',
+     en:"I'm Deokyun Kwon, a third-year undergraduate student in Electrical Engineering and Computer Science (EECS) at GIST. I am currently an undergraduate researcher at the SYMPLE Lab, advised by Prof. Sangjin Kim."},
+    {ko:'제 관심사는 디지털 VLSI 설계와 하드웨어 아키텍처이며, 특히 AI 모델을 칩 위에 효율적으로 구현하는 Model-on-Chip에 관심이 많습니다.',
+     en:'My research interests lie in digital VLSI design and hardware architecture, with a particular focus on Model-on-Chip, implementing AI models efficiently in silicon.'}
+  ],
+  interests: [
+    {ko:'디지털 VLSI 설계', en:'Digital VLSI Design'},
+    {ko:'하드웨어 아키텍처', en:'Hardware Architecture'},
+    {ko:'Model-on-Chip', en:'Model-on-Chip'}
+  ],
+  skills: ['C', 'SystemVerilog', 'Python', 'Synopsys EDA Tools', 'Cadence EDA Tools'],
+  /* type: 'paper' 논문 · 'award' 수상 · 'etc' 기타 활동. 날짜순으로 자동 정렬됩니다.
+     예: {date:'2026.11', type:'paper', ko:'OOO 학회에서 논문 발표', en:'Presented a paper at OOO'}, */
+  news: [
+    {date:'2026.02', type:'award',
+     ko:'삼성전자–GIST 지능형 모터 부트캠프 경진대회 우수상 수상',
+     en:'Received the Excellence Award at the Samsung Electronics–GIST Intelligent Motor Bootcamp Competition'},
+    {date:'2026.06', type:'etc', ko:'SYMPLE Lab 학부연구생으로 합류', en:'Joined the SYMPLE Lab as an undergraduate researcher'}
+  ],
+  /* 논문이 생기면 아래 형식으로 추가하세요. kind: Conference / Journal / Preprint / Workshop
+     {year:'2026', kind:'Conference', title:'논문 제목',
+      authors:'Deokyun Kwon, Co-author, Advisor', venue:'Conference name (Abbr.), 2026',
+      links:[{label:'PDF', href:'https://...'}, {label:'Code', href:'https://...'}]}, */
+  pubs: [],
+  cv: [
+    {h:{ko:'학력', en:'Education'}, edu:true},
+    {h:{ko:'연구 경험', en:'Research experience'}, rows:[
+      {d:{ko:'2026.06 – 현재', en:'Jun. 2026 – Present'}, t:{ko:'학부연구생', en:'Undergraduate Researcher'},
+       p:{ko:'SYMPLE Lab, GIST · 지도교수 김상진 교수님', en:'SYMPLE Lab, GIST · Advisor: Prof. Sangjin Kim'},
+       x:{ko:'연구 내용 비공개', en:'Project details confidential'}}
+    ]},
+    {h:{ko:'수상', en:'Awards'}, rows:[
+      {d:{ko:'2026.02', en:'Feb. 2026'}, t:{ko:'우수상', en:'Excellence Award'},
+       p:{ko:'삼성전자–GIST 지능형 모터 부트캠프 경진대회', en:'Samsung Electronics–GIST Intelligent Motor Bootcamp Competition'}}
+    ]},
+    {h:{ko:'기술', en:'Skills'}, rows:[
+      {d:{ko:'프로그래밍 언어', en:'Programming'}, t:'C, SystemVerilog, Python'},
+      {d:{ko:'EDA 툴', en:'EDA Tools'}, t:'Synopsys EDA Tools, Cadence EDA Tools'}
+    ]},
+    {h:{ko:'언어', en:'Languages'}, rows:[
+      {d:{ko:'한국어', en:'Korean'}, t:{ko:'모국어', en:'Native'}},
+      {d:{ko:'영어', en:'English'}, t:{ko:'노력 중', en:'Actively improving'}},
+      {d:{ko:'일본어', en:'Japanese'}, t:{ko:'노력 중', en:'Actively improving'}}
+    ]}
+  ]
+};
+/* ===================== DATA 끝 ===================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang = 'ko', filter = 'all';
+try { lang = localStorage.getItem('lang') || ((navigator.language || 'ko').startsWith('ko') ? 'ko' : 'en'); } catch (e) {}
+const tr = v => v == null ? '' : (typeof v === 'object' ? (v[lang] ?? v.en ?? v.ko ?? '') : v);
+const f = v => esc(tr(v)).replace(/\{\{(.+?)\}\}/g, '<span class="fill">$1</span>');
+const hasFill = v => /\{\{/.test(tr(v));
+const STATUS = {done:{ko:'졸업', en:'Completed'}, now:{ko:'재학 중', en:'Current'}, plan:{ko:'예정', en:'Planned'}};
+const TYPES = {paper:{ko:'논문', en:'Paper'}, award:{ko:'수상', en:'Award'}, etc:{ko:'활동', en:'Activity'}};
+const key = d => String(d).replace(/[^0-9]/g, '').padEnd(6, '0');
+const news = DATA.news.slice().sort((a, b) => key(b.date).localeCompare(key(a.date)));
+
+const newsItem = n => `<li><time>${f(n.date)}</time><div><span class="ty ${esc(n.type)}">${f(TYPES[n.type] || n.type)}</span><p>${f(n)}</p></div></li>`;
+
+function linkHtml(l) {
+  const txt = l.text ? f(l.text) : f(l.label);
+  if (hasFill(l.href)) return `<span title="${esc(l.label)}">${l.text ? esc(l.label) + ': ' + txt : txt}</span>`;
+  const ext = /^https?:/.test(l.href);
+  return `<a href="${esc(l.href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${l.text ? txt : esc(l.label)}</a>`;
+}
+
+function render() {
+  const other = lang === 'ko' ? 'en' : 'ko';
+  document.documentElement.lang = lang;
+  for (const el of document.querySelectorAll('[data-ko]')) el.textContent = el.dataset[lang];
+  for (const s of document.querySelectorAll('#lang span')) s.classList.toggle('on', s.dataset.k === lang);
+  $('#brand').textContent = DATA.name[lang];
+  $('#nm').textContent = DATA.name[lang];
+  $('#nm2').textContent = DATA.name[other];
+  $('#role').innerHTML = f(DATA.role);
+  $('#aff').innerHTML = f(DATA.aff);
+  $('#links').innerHTML = DATA.links.map(linkHtml).join('');
+  $('#route').innerHTML = DATA.edu.map(e => `<li class="${esc(e.status)}">
+      <div class="deg">${f(e.deg)}<span class="chip">${f(STATUS[e.status])}</span></div>
+      <div class="school">${f(e.school)}</div>
+      <div class="sub">${f(e.major)}</div>
+      <div class="sub">${f(e.years)}</div></li>`).join('');
+  $('#intro').innerHTML = DATA.intro.map(p => `<p>${f(p)}</p>`).join('');
+  $('#tags').innerHTML = DATA.interests.map(t => `<li>${f(t)}</li>`).join('');
+  $('#skills').innerHTML = DATA.skills.map(t => `<li>${f(t)}</li>`).join('');
+  $('#recent').innerHTML = news.slice(0, 4).map(newsItem).join('');
+
+  $('#filt').innerHTML = [['all', {ko:'전체', en:'All'}], ...Object.entries(TYPES)].map(([k, v]) =>
+    `<button type="button" data-f="${k}" aria-pressed="${filter === k}">${f(v)}</button>`).join('');
+  const shown = news.filter(n => filter === 'all' || n.type === filter);
+  $('#allnews').innerHTML = shown.length ? shown.map(newsItem).join('') :
+    `<li class="empty">${lang === 'ko' ? '앞으로 지켜봐 주세요!' : 'Stay tuned!'}</li>`;
+
+  const years = [...new Set(DATA.pubs.map(p => p.year))].sort().reverse();
+  const meRe = new RegExp('(' + DATA.me.map(n => esc(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(\\*?)', 'g');
+  $('#pubs').innerHTML = DATA.pubs.length ? years.map(y => `<h2 class="yr">${f(y)}</h2>` + DATA.pubs.filter(p => p.year === y).map(p => `
+      <div class="pub"><div class="kind">${f(p.kind)}</div><div>
+        <div class="tt">${f(p.title)}</div>
+        <p class="au">${f(p.authors).replace(meRe, '<b>$1$2</b>')}</p>
+        <p class="ve">${f(p.venue)}</p>
+        <div class="lk">${(p.links || []).filter(l => l.href).map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>
+      </div></div>`).join('')).join('') :
+    `<p class="empty">${lang === 'ko' ? '앞으로 지켜봐 주세요!' : 'Stay tuned!'}</p>`;
+  const sch = DATA.links.find(l => l.label === 'Google Scholar');
+  $('#scholar').hidden = !sch || hasFill(sch.href);
+  if (sch) $('#scholar').href = sch.href;
+
+  $('#eq').hidden = !DATA.pubs.length;
+  $('#cvpdf').hidden = !DATA.cvPdf;
+  if (DATA.cvPdf) $('#cvpdf').href = DATA.cvPdf;
+  $('#cvup').textContent = (lang === 'ko' ? '최종 수정 ' : 'Last updated ') + DATA.updated;
+  $('#cvbody').innerHTML = DATA.cv.map(s => `<section class="cvsec"><h2>${f(s.h)}</h2><div>${
+    s.edu ? DATA.edu.map(e => `<div class="row"><div class="d">${f(e.years)}</div><div><b>${f(e.school)}</b><div>${f(e.deg)}${e.major ? ', ' + f(e.major) : ''}${e.status === 'plan' ? ' · ' + f(STATUS.plan) : ''}</div>${e.loc ? `<div class="p">${f(e.loc)}</div>` : ''}${(e.notes || []).map(n => `<div class="p">· ${f(n)}</div>`).join('')}</div></div>`).join('')
+          : s.rows.map(r => `<div class="row"><div class="d">${f(r.d)}</div><div><b>${f(r.t)}</b>${r.p ? `<div class="p">${f(r.p)}</div>` : ''}${r.x ? `<div>${f(r.x)}</div>` : ''}</div></div>`).join('')
+  }</div></section>`).join('');
+
+  $('#copy').textContent = '© ' + new Date().getFullYear() + ' ' + DATA.name[lang];
+  $('#upd').textContent = (lang === 'ko' ? '최종 수정 ' : 'Last updated ') + DATA.updated;
+  $('#todo').hidden = !document.querySelector('main .fill');
+}
+
+const VIEWS = ['home', 'cv', 'publications', 'news'];
+function route() {
+  const h = location.hash.slice(1);
+  const v = VIEWS.includes(h) ? h : 'home';
+  for (const id of VIEWS) $('#v-' + id).hidden = id !== v;
+  for (const a of document.querySelectorAll('nav a')) a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + v);
+  for (const a of document.querySelectorAll('nav a[aria-current]')) a.setAttribute('aria-current', 'page');
+  if (VIEWS.includes(h)) window.scrollTo(0, 0);
+}
+
+$('#lang').addEventListener('click', () => {
+  lang = lang === 'ko' ? 'en' : 'ko';
+  try { localStorage.setItem('lang', lang); } catch (e) {}
+  render();
+});
+$('#filt').addEventListener('click', e => {
+  const b = e.target.closest('button[data-f]');
+  if (b) { filter = b.dataset.f; render(); }
+});
+const img = $('#photo img');
+const noPhoto = () => $('#photo').classList.add('none');
+img.addEventListener('error', noPhoto);
+if (img.complete && !img.naturalWidth) noPhoto();
+addEventListener('hashchange', route);
+render();
+route();
+}
+</script>
+</body>
+</html>
