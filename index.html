@@ -59,8 +59,9 @@ h2{font-size:24px}
 .scene{flex:none;width:var(--s);height:var(--s);perspective:calc(var(--s) * 8);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .scene.drag{cursor:grabbing}
 .cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform}
-.face{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:max(1.5px,calc(var(--s) / 40));padding:max(1.5px,calc(var(--s) / 40));background:var(--acc);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:max(1.5px,calc(var(--s) / 40));padding:max(1.5px,calc(var(--s) / 40));background:#1c1c1e;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .face i{display:block;background:var(--cube);border-radius:max(1px,calc(var(--s) / 36))}
+.face .w{background:#ffffff}.face .r{background:#d6202a}.face .g{background:#5d5f63}
 .face::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--shade,0);pointer-events:none}
 .f1{transform:translateZ(calc(var(--s) / 2))}
 .f2{transform:rotateY(90deg) translateZ(calc(var(--s) / 2))}
@@ -155,7 +156,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <body>
 <header class="top">
   <div class="wrap">
-    <span class="logo"><div class="scene" id="scene" aria-hidden="true"><div class="cube"><div class="face f1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="face f2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="face f3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="face f4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="face f5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="face f6"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></span>
+    <span class="logo"><div class="scene" id="scene" aria-hidden="true"><div class="cube"><div class="face f1"><i class="w"></i><i class="g"></i><i class="w"></i><i class="g"></i><i class="r"></i><i class="g"></i><i class="r"></i><i class="w"></i><i class="r"></i></div><div class="face f2"><i class="g"></i><i class="r"></i><i class="w"></i><i class="w"></i><i class="g"></i><i class="r"></i><i class="g"></i><i class="r"></i><i class="w"></i></div><div class="face f3"><i class="r"></i><i class="w"></i><i class="g"></i><i class="w"></i><i class="g"></i><i class="r"></i><i class="g"></i><i class="r"></i><i class="w"></i></div><div class="face f4"><i class="r"></i><i class="g"></i><i class="r"></i><i class="w"></i><i class="r"></i><i class="w"></i><i class="g"></i><i class="w"></i><i class="g"></i></div><div class="face f5"><i class="w"></i><i class="r"></i><i class="g"></i><i class="r"></i><i class="g"></i><i class="w"></i><i class="g"></i><i class="w"></i><i class="r"></i></div><div class="face f6"><i class="w"></i><i class="r"></i><i class="w"></i><i class="g"></i><i class="w"></i><i class="g"></i><i class="r"></i><i class="g"></i><i class="r"></i></div></div></div></span>
     <a class="brand" href="#home" id="brand">권덕윤</a>
     <nav aria-label="Main">
       <a href="#home" data-ko="홈" data-en="Home">홈</a>
