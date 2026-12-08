@@ -55,6 +55,8 @@ h2{font-size:24px}
 .nm2{font-size:clamp(20px,2.4vw,26px);color:var(--mute);font-weight:500;margin-top:8px}
 .role{font-size:18px;margin:22px 0 4px}
 .aff{color:var(--mute);margin:0}
+.loc{display:flex;align-items:center;gap:6px;color:var(--mute);margin:4px 0 0}
+.loc svg{flex:none}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .links>a,.links>span,.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
 .links a:hover,.btn:hover{border-color:var(--acc);color:var(--acc)}
@@ -159,6 +161,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <div class="nm2" id="nm2"></div>
         <p class="role" id="role"></p>
         <p class="aff" id="aff"></p>
+        <p class="loc"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z" fill="var(--acc)"/><circle cx="12" cy="10" r="2.6" fill="var(--bg)"/></svg><span id="loc"></span></p>
         <div class="links" id="links"></div>
       </div>
     </div>
@@ -225,6 +228,7 @@ const DATA = {
   name: {ko:'권덕윤', en:'Deokyun Kwon'},
   me: ['Deokyun Kwon', 'Kwon Deokyun', '권덕윤'],   /* 논문 저자 목록에서 굵게 표시할 내 이름 */
   role: {ko:'GIST 전기전자컴퓨터공학부 학부생', en:'Undergraduate student, EECS, GIST'},
+  location: {ko:'광주, 대한민국', en:'Gwangju, Republic of Korea'},
   aff: {ko:'SYMPLE Lab · 지도교수 김상진 교수님', en:'SYMPLE Lab · Advisor: Prof. Sangjin Kim'},
   lab: {name:'SYMPLE Lab', url:'https://symplelab.com/'},   /* 이 이름이 나오는 곳마다 연구실 홈페이지 링크가 걸립니다 */
   updated: '2026.12',
@@ -335,6 +339,7 @@ function render() {
   $('#nm2').textContent = DATA.name[other];
   $('#role').innerHTML = f(DATA.role);
   $('#aff').innerHTML = f(DATA.aff);
+  $('#loc').innerHTML = f(DATA.location);
   $('#links').innerHTML = DATA.links.map(linkHtml).join('');
   $('#route').innerHTML = DATA.edu.map(e => `<li class="${esc(e.status)}">
       <div class="deg">${f(e.deg)}<span class="chip">${f(STATUS[e.status])}</span></div>
