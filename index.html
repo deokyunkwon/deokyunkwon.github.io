@@ -15,7 +15,7 @@
    COLOUR white / near-black ink, GIST red accent, warm grey support; same idea at night
    TYPE   IBM Plex Sans KR 700 for names and titles, 400/500 for text
    LAYOUT laptop: portrait left, name + links right, route full width, then Hi + news in 2:1; phone: stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121315);--ink:light-dark(#15171a,#ecebe8);--mute:light-dark(#5f6166,#a3a3a6);--line:light-dark(#e4e2de,#2c2d31);--soft:light-dark(#f5f3f0,#1b1c1f);--acc:light-dark(#c41230,#ff6b7d);--accsoft:light-dark(#fbe9ec,#3a1d22)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121315);--ink:light-dark(#15171a,#ecebe8);--mute:light-dark(#5f6166,#a3a3a6);--line:light-dark(#e4e2de,#2c2d31);--soft:light-dark(#f5f3f0,#1b1c1f);--acc:light-dark(#c41230,#ff6b7d);--accsoft:light-dark(#fbe9ec,#3a1d22);--cube:light-dark(#ffffff,#1b1c1f)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -52,6 +52,19 @@ h2{font-size:24px}
 .photo.none img{display:none}
 .photo.none svg{display:block}
 .nm{font-size:clamp(44px,7vw,72px);line-height:1.02}
+.logo{display:inline-flex;margin-right:-4px;--s:30px}
+.scene{flex:none;width:var(--s);height:var(--s);perspective:calc(var(--s) * 8);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.scene.drag{cursor:grabbing}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:max(1.5px,calc(var(--s) / 40));padding:max(1.5px,calc(var(--s) / 40));background:var(--acc);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face i{display:block;background:var(--cube);border-radius:max(1px,calc(var(--s) / 36))}
+.face::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--shade,0);pointer-events:none}
+.f1{transform:translateZ(calc(var(--s) / 2))}
+.f2{transform:rotateY(90deg) translateZ(calc(var(--s) / 2))}
+.f3{transform:rotateY(180deg) translateZ(calc(var(--s) / 2))}
+.f4{transform:rotateY(-90deg) translateZ(calc(var(--s) / 2))}
+.f5{transform:rotateX(90deg) translateZ(calc(var(--s) / 2))}
+.f6{transform:rotateX(-90deg) translateZ(calc(var(--s) / 2))}
 .nm2{font-size:clamp(20px,2.4vw,26px);color:var(--mute);font-weight:500;margin-top:8px}
 .role{font-size:18px;margin:22px 0 4px}
 .aff{color:var(--mute);margin:0}
@@ -139,6 +152,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <body>
 <header class="top">
   <div class="wrap">
+    <span class="logo"><div class="scene" id="scene" aria-hidden="true"><div class="cube"><div class="face f1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="face f2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="face f3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="face f4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="face f5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="face f6"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></span>
     <a class="brand" href="#home" id="brand">권덕윤</a>
     <nav aria-label="Main">
       <a href="#home" data-ko="홈" data-en="Home">홈</a>
@@ -425,6 +439,74 @@ if (img.complete && !img.naturalWidth) noPhoto();
 addEventListener('hashchange', route);
 render();
 route();
+
+/* ---- CUBE: a 3x3x3 cube that spins freely in any direction ---- */
+{
+  const scene = document.getElementById('scene');
+  const cube = scene && scene.querySelector('.cube');
+  if (cube) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const faces = [...cube.children];
+    const normals = [[0,0,1],[1,0,0],[0,0,-1],[-1,0,0],[0,-1,0],[0,1,0]];
+    const L = (() => { const v = [-0.35,-0.55,1], n = Math.hypot(...v); return v.map(x => x / n); })();
+    const rot = (ax, ay, az, a) => {
+      const n = Math.hypot(ax, ay, az) || 1, x = ax / n, y = ay / n, z = az / n, c = Math.cos(a), s = Math.sin(a), t = 1 - c;
+      return [[c + x*x*t, x*y*t - z*s, x*z*t + y*s], [y*x*t + z*s, c + y*y*t, y*z*t - x*s], [z*x*t - y*s, z*y*t + x*s, c + z*z*t]];
+    };
+    const mul = (A, B) => A.map((r, i) => [0,1,2].map(j => r[0]*B[0][j] + r[1]*B[1][j] + r[2]*B[2][j]));
+    const ortho = M => {
+      const a = M.map(r => r[0]), b = M.map(r => r[1]);
+      const na = Math.hypot(...a); a.forEach((v, i) => a[i] = v / na);
+      const d = a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; b.forEach((v, i) => b[i] = v - d * a[i]);
+      const nb = Math.hypot(...b); b.forEach((v, i) => b[i] = v / nb);
+      const c = [a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0]];
+      return [0,1,2].map(i => [a[i], b[i], c[i]]);
+    };
+    let M = mul(rot(1, 0, 0, -0.45), rot(0, 1, 0, -0.62));
+    const draw = () => {
+      cube.style.transform = `matrix3d(${M[0][0]},${M[1][0]},${M[2][0]},0,${M[0][1]},${M[1][1]},${M[2][1]},0,${M[0][2]},${M[1][2]},${M[2][2]},0,0,0,0,1)`;
+      normals.forEach((n, i) => {
+        const w = [0,1,2].map(r => M[r][0]*n[0] + M[r][1]*n[1] + M[r][2]*n[2]);
+        const lit = Math.max(0, w[0]*L[0] + w[1]*L[1] + w[2]*L[2]);
+        faces[i].style.setProperty('--shade', ((1 - lit) * 0.16).toFixed(3));
+      });
+    };
+    draw();
+    const K = 0.012;
+    let drag = false, lx = 0, ly = 0, lt = 0, vx = 0, vy = 0, idleAt = 0, frames = 0;
+    const spin = (dx, dy) => { const a = Math.hypot(dx, dy) * K; if (a) { M = mul(rot(-dy, dx, 0, a), M); if (++frames % 60 === 0) M = ortho(M); } };
+    const tick = t => {
+      if (!drag && scene.offsetParent !== null) {
+        if (Math.hypot(vx, vy) > 0.05) { spin(vx, vy); vx *= 0.965; vy *= 0.965; draw(); }
+        else if (t - idleAt > 1200) { spin(0.35, 0); draw(); }
+      }
+      requestAnimationFrame(tick);
+    };
+    if (!reduce) requestAnimationFrame(tick);
+    scene.addEventListener('pointerdown', e => {
+      drag = true; lx = e.clientX; ly = e.clientY; lt = e.timeStamp; vx = vy = 0;
+      scene.classList.add('drag');
+      try { scene.setPointerCapture(e.pointerId); } catch (_) {}
+      e.preventDefault();
+    });
+    scene.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const dx = e.clientX - lx, dy = e.clientY - ly, dt = Math.max(1, e.timeStamp - lt);
+      lx = e.clientX; ly = e.clientY; lt = e.timeStamp;
+      spin(dx, dy); draw();
+      const f = 16 / dt;
+      vx = 0.5 * vx + 0.5 * dx * f; vy = 0.5 * vy + 0.5 * dy * f;
+    });
+    const end = e => {
+      if (!drag) return;
+      drag = false; idleAt = performance.now();
+      scene.classList.remove('drag');
+      if (reduce || e.timeStamp - lt > 90) vx = vy = 0;
+    };
+    scene.addEventListener('pointerup', end);
+    scene.addEventListener('pointercancel', end);
+  }
+}
 
 /* ---- CURSOR: circle cursor with a fading trail (mouse/trackpad only) ---- */
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
